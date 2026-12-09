@@ -245,6 +245,7 @@ const audioPlaying = () => !!Rec.plan && !Rec.a.paused;
 /** One second of the app session: only on the Read tab, app in front, touched in the last 3 min, no audio, no paper. */
 function readTick() {
   if (!resumed || !onRead) return;
+  if (typeof guideOn !== 'undefined' && guideOn) return;   // v9: the guide is not reading
   if (audioPlaying()) return;
   const a = rs.active;
   if (a && a.kind === 'paper') return;

@@ -172,6 +172,11 @@ try { var th = JSON.parse(localStorage.getItem('khatm.theme')); if (th === 1 || 
         </div>
         <p class="cardSub t" data-s="lang_note"></p>
       </section>
+      <!-- v9: replay the first-run guide -->
+      <section class="card">
+        <p class="cardTitle t" data-s="guide_title"></p>
+        <button id="guideReplay" class="plain wide t" data-s="guide_replay"></button>
+      </section>
     </div>
   </section>
 
@@ -293,5 +298,6 @@ try { var th = JSON.parse(localStorage.getItem('khatm.theme')); if (th === 1 || 
 <script src="app.js"></script>
 <script src="progress.js"></script>
 <script src="settings.js"></script>
+<script src="guide.js"></script>
 </body>
 </html>

@@ -235,3 +235,16 @@ main { flex: 1; min-height: 0; position: relative; }
 #app.full #readTab { border-top: 0; }
 #app.full #pager { top: env(safe-area-inset-top); bottom: env(safe-area-inset-bottom); }
 #topBar .font:disabled { color: var(--line); }
+
+/* ---------- v9: first-run guide (coach marks) ---------- */
+#guide { position: fixed; inset: 0; z-index: 50; }
+#guide .gSpot { position: fixed; border-radius: 12px; box-shadow: 0 0 0 200vmax rgba(0, 0, 0, .62); outline: 2px solid var(--primary);
+  outline-offset: 0; pointer-events: none; transition: left .25s, top .25s, width .25s, height .25s; }
+#guide .gBub { position: fixed; background: var(--surface); color: var(--text); border-radius: 16px; padding: 14px 16px 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .35); transition: left .25s, top .25s; }
+#guide #gTxt { margin: 0 0 10px; font-size: 16px; line-height: 1.5; }
+#guide .gRow { display: flex; align-items: center; gap: 8px; }
+#guide .gCnt { flex: 1; color: var(--muted); font-size: 13px; white-space: nowrap; }
+#guide .gSkip { min-height: 44px; padding: 0 12px; color: var(--muted); border-radius: 22px; }
+#guide .gNext { width: auto; min-height: 44px; padding: 0 20px; }
+@media (prefers-reduced-motion: reduce) { #guide .gSpot, #guide .gBub { transition: none; } }
