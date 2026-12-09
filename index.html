@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E6B52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ختم البقرة">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/amiri_quran.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script>/* P5: the chosen theme before the first paint (pref "theme": 0 like the phone, 1 light, 2 dark) */
+try { var th = JSON.parse(localStorage.getItem('khatm.theme')); if (th === 1 || th === 2) document.documentElement.dataset.theme = th === 2 ? 'dark' : 'light'; } catch (e) {}</script>
+<title>ختم البقرة</title>
+</head>
+<body>
+<div id="app">
+  <header id="topBar">
+    <button id="indexBtn" class="icon" disabled data-cd="cd_index">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+    </button>
+    <button id="settingsBtn" class="icon" data-cd="cd_settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></svg>
+    </button>
+    <div id="where" class="t"></div>
+    <button id="bigger" class="font t" data-cd="cd_bigger"></button>
+    <button id="smaller" class="font t" data-cd="cd_smaller"></button>
+  </header>
+
+  <!-- today's portion (Android activity_main todayLabel + todayBar), on both tabs -->
+  <div id="todayWrap">
+    <div id="todayLabel" class="t"></div>
+    <div id="todayBar" role="progressbar"><i></i></div>
+  </div>
+
+  <main id="readTab">
+    <div id="pager" aria-live="polite">
+      <div id="track"></div>
+    </div>
+    <button id="selMark" class="t" data-s="stop_here" hidden></button>
+  </main>
+
+  <!-- «تقدمي» (Android view_me.xml) -->
+  <main id="meTab" hidden>
+    <section class="card" id="heroCard">
+      <p id="heroGoal" class="cardTitle t"></p>
+      <div class="heroRow big"><span class="t" data-s="hero_goal"></span><span id="heroGoalVal" class="t"></span></div>
+      <canvas id="heroGoalBar" class="gbar" role="img"></canvas>
+      <div class="heroRow"><span class="t" data-s="hero_today"></span><span id="heroTodayVal" class="t"></span></div>
+      <canvas id="heroTodayBar" class="gbar" role="img"></canvas>
+      <p id="heroCheer" class="t" aria-live="polite"></p>
+    </section>
+    <section class="card">
+      <p class="cardTitle t" data-s="today"></p>
+      <p id="meToday" class="cardBig t"></p>
+      <p id="meLeft" class="cardSub t"></p>
+      <p id="meListen" class="cardSub t"></p>
+    </section>
+    <section class="card">
+      <p class="cardTitle t" data-s="goal_title"></p>
+      <p id="meGoalTxt" class="cardBig t"></p>
+      <p id="meGoalSub" class="cardSub t"></p>
+      <button id="goalBtn" class="plain wide t" data-s="change_goal"></button>
+    </section>
+    <section class="card">
+      <p class="cardTitle t" data-s="paper_title"></p>
+      <p id="paperRunTxt" class="cardSub t"></p>
+      <button id="paperStart" class="primary wide t" data-s="paper_start"></button>
+      <button id="paperFinish" class="primary wide t" data-s="paper_finish"></button>
+      <button id="pastBtn" class="text wide t" data-s="past_session"></button>
+    </section>
+    <section class="card">
+      <p class="cardTitle t" data-s="pace_title"></p>
+      <p id="mePace" class="cardBig t"></p>
+      <p id="mePaceSub" class="cardSub t"></p>
+    </section>
+    <section class="card">
+      <p class="cardTitle t" data-s="finish_title"></p>
+      <p id="meFinish" class="cardBig t"></p>
+      <p id="meFinishSub" class="cardSub t"></p>
+      <p id="meAiText" class="cardSub t" hidden></p>
+      <button id="meAiBtn" class="tonal wide t" data-s="ai_ask" hidden></button>
+    </section>
+    <section class="card">
+      <p class="cardTitle t" data-s="this_week"></p>
+      <div id="week"></div>
+    </section>
+    <section class="card">
+      <p class="cardTitle t" data-s="log_title"></p>
+      <p id="meStreak" class="cardBig t"></p>
+      <p id="meStreakSub" class="cardSub t"></p>
+      <canvas id="meHeat" role="img"></canvas>
+      <div id="meLegend"></div>
+      <p id="meDayTitle" class="cardSub dayTitle t"></p>
+      <div id="meDayList"></div>
+      <button id="shareBtn" class="plain wide t" data-s="share_btn"></button>
+    </section>
+    <section class="card">
+      <p class="cardTitle t" data-s="khatmas"></p>
+      <p id="meKhatmas" class="cardBig t"></p>
+      <p id="meAyah" class="cardSub t"></p>
+      <p id="meKhatmaStats" class="cardSub t"></p>
+    </section>
+  </main>
+
+  <!-- Player bar (Android activity_main playerBar): «الآية ٥» on the start side, then prev · play · next -->
+  <div id="playerBar">
+    <div id="now" class="t"></div>
+    <button id="prev" class="icon" data-cd="cd_prev" hidden>
+      <svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6,6h2v12H6zM9.5,12l8.5,6V6z" transform="matrix(-1 0 0 1 24 0)" /></svg>
+    </button>
+    <button id="play" class="icon play" data-cd="cd_play">
+      <svg class="fill i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8,5v14l11,-7z" /></svg>
+      <svg class="fill i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6,19h4V5H6v14zm8,-14v14h4V5h-4z" /></svg>
+    </button>
+    <button id="next" class="icon" data-cd="cd_next" hidden>
+      <svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6,18l8.5,-6L6,6v12zM16,6v12h2V6h-2z" transform="matrix(-1 0 0 1 24 0)" /></svg>
+    </button>
+  </div>
+
+  <nav id="tabs">
+    <button id="tabRead" class="tab on t" data-s="tab_read"></button>
+    <button id="tabMe" class="tab t" data-s="tab_me"></button>
+  </nav>
+
+  <div id="install" hidden>
+    <p class="t" data-s="install_help"></p>
+    <button id="installClose" class="t" data-s="install_ok"></button>
+  </div>
+
+  <div id="sheetBack" hidden></div>
+  <!-- Settings (Android 0.13+ SettingsActivity / activity_settings.xml): its own screen, opened by ⚙️ -->
+  <section id="settingsPage" hidden aria-labelledby="sTitle">
+    <header id="sTopBar">
+      <button id="sBack" class="icon" data-cd="cd_back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <h1 id="sTitle" class="t" data-s="settings_title"></h1>
+    </header>
+    <div id="sScroll">
+      <section class="card">
+        <p class="cardTitle t" data-s="reminder"></p>
+        <p class="cardSub t" data-s="reminder_none"></p>
+      </section>
+      <section class="card">
+        <p class="cardTitle t" data-s="theme"></p>
+        <div class="seg">
+          <button data-theme-v="0" class="t" data-s="theme_device"></button>
+          <button data-theme-v="1" class="t" data-s="theme_light"></button>
+          <button data-theme-v="2" class="t" data-s="theme_dark"></button>
+        </div>
+      </section>
+      <section class="card">
+        <p class="cardTitle t" data-s="ai_title"></p>
+        <p id="aiStatus" class="cardSub t"></p>
+        <p id="aiNoStore" class="cardSub err t" data-s="ai_no_store" hidden></p>
+        <button id="aiKeyBtn" class="plain wide t"></button>
+        <button id="aiClearBtn" class="text wide t" data-s="ai_clear" hidden></button>
+      </section>
+      <section class="card">
+        <p class="cardTitle t" data-s="backup_title"></p>
+        <p class="cardSub t" data-s="backup_note"></p>
+        <button id="exportBtn" class="primary wide t" data-s="backup_export"></button>
+        <button id="importBtn" class="plain wide t" data-s="backup_import"></button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+        <button id="logBtn" class="text wide quiet t" data-s="log_export"></button>
+      </section>
+      <section class="card">
+        <p class="cardTitle t" data-s="language"></p>
+        <div class="seg">
+          <button data-lang="ar" class="t" data-s="lang_ar"></button>
+          <button data-lang="en" class="t" data-s="lang_en"></button>
+        </div>
+        <p class="cardSub t" data-s="lang_note"></p>
+      </section>
+    </div>
+  </section>
+
+  <!-- Ayah sheet (Android sheet_ayah.xml) -->
+  <section id="ayahSheet" class="sheet" hidden>
+    <div class="sheetHead">
+      <button id="sPrev" class="icon" data-cd="cd_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+      <h2 id="sTitle" class="t"></h2>
+      <button id="sNext" class="icon" data-cd="cd_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+    </div>
+    <button id="stopHere" class="tonal wide t" data-s="stop_here"></button>
+    <div class="modes">
+      <button data-mode="AYAH" class="t" data-s="mode_ayah"></button>
+      <button data-mode="HALF_PAGE" class="t" data-s="mode_half"></button>
+      <button data-mode="PAGE" class="t" data-s="mode_page"></button>
+      <button data-mode="RANGE" class="t" data-s="mode_range"></button>
+      <button data-mode="FROM_HERE" class="t" data-s="mode_from_here"></button>
+    </div>
+    <p class="label t" data-s="repeat"></p>
+    <div class="seg" id="sRepeat">
+      <button data-rep="1" class="t"></button><button data-rep="3" class="t"></button><button data-rep="5" class="t"></button>
+    </div>
+    <p class="label t" data-s="speed"></p>
+    <div class="speed">
+      <button id="slower" class="round">−</button>
+      <span id="speedVal" class="t"></span>
+      <button id="faster" class="round">+</button>
+    </div>
+  </section>
+
+  <!-- «من آية إلى آية…» (0.15: any start, any end) -->
+  <section id="rangeDlg" class="sheet" hidden>
+    <h2 class="t" data-s="range_title"></h2>
+    <div class="pickers">
+      <label><span class="t" data-s="range_from"></span><select id="rFrom"></select></label>
+      <label><span class="t" data-s="range_to"></span><select id="rTo"></select></label>
+    </div>
+    <div class="row2">
+      <button id="rCancel" class="plain t" data-s="cancel"></button>
+      <button id="rOk" class="primary t" data-s="ok"></button>
+    </div>
+  </section>
+
+  <!-- One-time download (Android dialog_download.xml) -->
+  <section id="dlDlg" class="sheet" hidden>
+    <h2 class="t" data-s="dl_dialog_title"></h2>
+    <p class="t" data-s="dl_body"></p>
+    <div id="dlBarWrap" hidden><div id="dlBar"></div></div>
+    <p id="dlStatus" class="t"></p>
+    <div class="row2">
+      <button id="dlLater" class="plain t" data-s="dl_later"></button>
+      <button id="dlStart" class="primary t" data-s="dl_start"></button>
+    </div>
+  </section>
+  <!-- Index (Android sheet_index.xml) -->
+  <section id="indexSheet" class="sheet" hidden>
+    <h2 class="t" data-s="index_title"></h2>
+    <div class="numRow">
+      <input id="iNum" class="t" inputmode="numeric" autocomplete="off" data-ph="index_go_hint">
+      <button id="iGo" class="primary t" data-s="index_go"></button>
+    </div>
+    <p id="iErr" class="err t" hidden></p>
+    <div class="iBtns">
+      <button id="iFirst" class="plain t" data-s="index_first"></button>
+      <button id="iMark" class="plain t"></button>
+      <button id="iNewKhatma" class="primary t" data-s="khatma_new" hidden></button>
+    </div>
+    <div id="iTabs" class="seg">
+      <button data-t="pages" class="t" data-s="index_pages"></button>
+      <button data-t="ayat" class="t" data-s="index_ayat"></button>
+    </div>
+    <div id="iList"></div>
+  </section>
+
+  <!-- alert dialogs (MaterialAlertDialog) -->
+  <div id="dlgBack" hidden></div>
+  <section id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden>
+    <h2 id="dlgTitle" class="t"></h2>
+    <p id="dlgMsg" class="t"></p>
+    <div id="dlgBody"></div>
+    <div id="dlgItems"></div>
+    <div id="dlgBtns" class="row2"></div>
+  </section>
+  <template id="goalBody"><div class="goalBody">
+    <p class="label t" data-s="scope_lbl"></p>
+    <div class="gScope"></div>
+    <label class="gDaysRow lineSel"><span class="t" data-s="days_lbl"></span><select class="gDays"></select></label>
+    <label class="gPpdRow lineSel"><span class="t" data-s="ppd_lbl"></span><select class="gPpd"></select></label>
+    <p class="gPreview t"></p>
+  </div></template>
+  <template id="paperBody"><div class="paperBody">
+    <label class="lineSel"><span class="t" data-s="page_lbl"></span><select class="pPage"></select></label>
+    <p class="note t" data-s="paper_note"></p>
+    <button class="pToAyah text t" data-s="pick_ayah_instead"></button>
+    <label class="pAyahRow lineSel" hidden><span class="t" data-s="ayah_lbl"></span><select class="pAyah"></select></label>
+    <label class="minRow"><span class="t" data-s="min_lbl"></span><input class="pMin t" inputmode="numeric" autocomplete="off"></label>
+    <p class="pErr err t" hidden></p>
+    <p class="pLong note t" data-s="long_note" hidden></p>
+  </div></template>
+  <!-- the Groq key dialog body (SettingsActivity.openKeyDialog) -->
+  <template id="keyBody"><div class="keyBody">
+    <p class="kGuide"></p>
+    <a class="kSite plain wide t" href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer"></a>
+    <div class="kRow">
+      <input class="kInput" type="password" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <button class="kEye text t" type="button"></button>
+    </div>
+    <button class="kTest primary wide t" type="button"></button>
+    <p class="kStatus t" aria-live="polite"></p>
+  </div></template>
+  <div id="toast" hidden><span id="toastText" class="t"></span><button id="toastAct" class="t" hidden></button></div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<div id="measure" aria-hidden="true"></div>
+<script src="core.js"></script>
+<script src="idb.js"></script>
+<script src="strings_p4.js"></script>
+<script src="strings_p5.js"></script>
+<script src="app.js"></script>
+<script src="progress.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

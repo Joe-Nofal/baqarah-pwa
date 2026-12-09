@@ -1,0 +1,1722 @@
+{
+ "source": "mp3quran.net moshaf 302 (al-Shahat) 002.mp3",
+ "method": "B: Groq whisper-large-v3 words + NW alignment + pause snap, v3 (gap probe + wasl extension) + Joe ear review (v3 + v4 pages)",
+ "ayat": [
+  {
+   "n": 1,
+   "startMs": 5820,
+   "endMs": 14160,
+   "checked": false
+  },
+  {
+   "n": 2,
+   "startMs": 14720,
+   "endMs": 20660,
+   "checked": false
+  },
+  {
+   "n": 3,
+   "startMs": 21300,
+   "endMs": 32400,
+   "checked": false
+  },
+  {
+   "n": 4,
+   "startMs": 32780,
+   "endMs": 45500,
+   "checked": false
+  },
+  {
+   "n": 5,
+   "startMs": 45920,
+   "endMs": 57200,
+   "checked": false
+  },
+  {
+   "n": 6,
+   "startMs": 58080,
+   "endMs": 72620,
+   "checked": false
+  },
+  {
+   "n": 7,
+   "startMs": 73360,
+   "endMs": 86300,
+   "checked": false
+  },
+  {
+   "n": 8,
+   "startMs": 86920,
+   "endMs": 98740,
+   "checked": false
+  },
+  {
+   "n": 9,
+   "startMs": 99320,
+   "endMs": 109780,
+   "checked": false
+  },
+  {
+   "n": 10,
+   "startMs": 110380,
+   "endMs": 123560,
+   "checked": false
+  },
+  {
+   "n": 11,
+   "startMs": 125060,
+   "endMs": 133700,
+   "checked": false
+  },
+  {
+   "n": 12,
+   "startMs": 134360,
+   "endMs": 141200,
+   "checked": false
+  },
+  {
+   "n": 13,
+   "startMs": 141700,
+   "endMs": 161760,
+   "checked": false
+  },
+  {
+   "n": 14,
+   "startMs": 162340,
+   "endMs": 178320,
+   "checked": false
+  },
+  {
+   "n": 15,
+   "startMs": 179040,
+   "endMs": 186420,
+   "checked": false
+  },
+  {
+   "n": 16,
+   "startMs": 187200,
+   "endMs": 199940,
+   "checked": false
+  },
+  {
+   "n": 17,
+   "startMs": 200440,
+   "endMs": 227400,
+   "checked": false
+  },
+  {
+   "n": 18,
+   "startMs": 227940,
+   "endMs": 236220,
+   "checked": false
+  },
+  {
+   "n": 19,
+   "startMs": 236880,
+   "endMs": 262560,
+   "checked": false
+  },
+  {
+   "n": 20,
+   "startMs": 263900,
+   "endMs": 292380,
+   "checked": false
+  },
+  {
+   "n": 21,
+   "startMs": 292700,
+   "endMs": 304600,
+   "checked": true
+  },
+  {
+   "n": 22,
+   "startMs": 305520,
+   "endMs": 341160,
+   "checked": true
+  },
+  {
+   "n": 23,
+   "startMs": 341580,
+   "endMs": 367500,
+   "checked": false
+  },
+  {
+   "n": 24,
+   "startMs": 368020,
+   "endMs": 381820,
+   "checked": false
+  },
+  {
+   "n": 25,
+   "startMs": 382640,
+   "endMs": 421240,
+   "checked": false
+  },
+  {
+   "n": 26,
+   "startMs": 422560,
+   "endMs": 461840,
+   "checked": false
+  },
+  {
+   "n": 27,
+   "startMs": 462380,
+   "endMs": 486520,
+   "checked": false
+  },
+  {
+   "n": 28,
+   "startMs": 486880,
+   "endMs": 504780,
+   "checked": false
+  },
+  {
+   "n": 29,
+   "startMs": 505460,
+   "endMs": 525180,
+   "checked": false
+  },
+  {
+   "n": 30,
+   "startMs": 525620,
+   "endMs": 554020,
+   "checked": false
+  },
+  {
+   "n": 31,
+   "startMs": 554800,
+   "endMs": 579740,
+   "checked": true
+  },
+  {
+   "n": 32,
+   "startMs": 580600,
+   "endMs": 591100,
+   "checked": true
+  },
+  {
+   "n": 33,
+   "startMs": 591680,
+   "endMs": 622900,
+   "checked": false
+  },
+  {
+   "n": 34,
+   "startMs": 623660,
+   "endMs": 637880,
+   "checked": false
+  },
+  {
+   "n": 35,
+   "startMs": 638480,
+   "endMs": 656080,
+   "checked": true
+  },
+  {
+   "n": 36,
+   "startMs": 657440,
+   "endMs": 677540,
+   "checked": true
+  },
+  {
+   "n": 37,
+   "startMs": 678180,
+   "endMs": 691140,
+   "checked": true
+  },
+  {
+   "n": 38,
+   "startMs": 691700,
+   "endMs": 709300,
+   "checked": true
+  },
+  {
+   "n": 39,
+   "startMs": 710060,
+   "endMs": 722480,
+   "checked": false
+  },
+  {
+   "n": 40,
+   "startMs": 722880,
+   "endMs": 741640,
+   "checked": false
+  },
+  {
+   "n": 41,
+   "startMs": 742000,
+   "endMs": 760740,
+   "checked": false
+  },
+  {
+   "n": 42,
+   "startMs": 761080,
+   "endMs": 769880,
+   "checked": false
+  },
+  {
+   "n": 43,
+   "startMs": 770620,
+   "endMs": 777780,
+   "checked": false
+  },
+  {
+   "n": 44,
+   "startMs": 778400,
+   "endMs": 792060,
+   "checked": true
+  },
+  {
+   "n": 45,
+   "startMs": 792540,
+   "endMs": 802740,
+   "checked": true
+  },
+  {
+   "n": 46,
+   "startMs": 803080,
+   "endMs": 813980,
+   "checked": true
+  },
+  {
+   "n": 47,
+   "startMs": 814400,
+   "endMs": 828380,
+   "checked": true
+  },
+  {
+   "n": 48,
+   "startMs": 828940,
+   "endMs": 848500,
+   "checked": false
+  },
+  {
+   "n": 49,
+   "startMs": 849280,
+   "endMs": 882420,
+   "checked": false
+  },
+  {
+   "n": 50,
+   "startMs": 883060,
+   "endMs": 895120,
+   "checked": false
+  },
+  {
+   "n": 51,
+   "startMs": 895680,
+   "endMs": 908520,
+   "checked": true
+  },
+  {
+   "n": 52,
+   "startMs": 909320,
+   "endMs": 918020,
+   "checked": true
+  },
+  {
+   "n": 53,
+   "startMs": 918740,
+   "endMs": 926120,
+   "checked": false
+  },
+  {
+   "n": 54,
+   "startMs": 926500,
+   "endMs": 957560,
+   "checked": true
+  },
+  {
+   "n": 55,
+   "startMs": 958180,
+   "endMs": 971660,
+   "checked": true
+  },
+  {
+   "n": 56,
+   "startMs": 972560,
+   "endMs": 980920,
+   "checked": true
+  },
+  {
+   "n": 57,
+   "startMs": 981240,
+   "endMs": 1001480,
+   "checked": true
+  },
+  {
+   "n": 58,
+   "startMs": 1001860,
+   "endMs": 1024040,
+   "checked": true
+  },
+  {
+   "n": 59,
+   "startMs": 1024660,
+   "endMs": 1043960,
+   "checked": true
+  },
+  {
+   "n": 60,
+   "startMs": 1044440,
+   "endMs": 1068560,
+   "checked": true
+  },
+  {
+   "n": 61,
+   "startMs": 1069920,
+   "endMs": 1136060,
+   "checked": true
+  },
+  {
+   "n": 62,
+   "startMs": 1136900,
+   "endMs": 1164140,
+   "checked": false
+  },
+  {
+   "n": 63,
+   "startMs": 1164700,
+   "endMs": 1184500,
+   "checked": true
+  },
+  {
+   "n": 64,
+   "startMs": 1185060,
+   "endMs": 1199380,
+   "checked": true
+  },
+  {
+   "n": 65,
+   "startMs": 1199880,
+   "endMs": 1210660,
+   "checked": false
+  },
+  {
+   "n": 66,
+   "startMs": 1211200,
+   "endMs": 1220260,
+   "checked": false
+  },
+  {
+   "n": 67,
+   "startMs": 1220580,
+   "endMs": 1239160,
+   "checked": true
+  },
+  {
+   "n": 68,
+   "startMs": 1239820,
+   "endMs": 1260940,
+   "checked": true
+  },
+  {
+   "n": 69,
+   "startMs": 1261300,
+   "endMs": 1281440,
+   "checked": true
+  },
+  {
+   "n": 70,
+   "startMs": 1281720,
+   "endMs": 1306100,
+   "checked": true
+  },
+  {
+   "n": 71,
+   "startMs": 1306560,
+   "endMs": 1326860,
+   "checked": true
+  },
+  {
+   "n": 72,
+   "startMs": 1327440,
+   "endMs": 1339660,
+   "checked": true
+  },
+  {
+   "n": 73,
+   "startMs": 1340000,
+   "endMs": 1351660,
+   "checked": false
+  },
+  {
+   "n": 74,
+   "startMs": 1352320,
+   "endMs": 1390040,
+   "checked": false
+  },
+  {
+   "n": 75,
+   "startMs": 1390700,
+   "endMs": 1417980,
+   "checked": false
+  },
+  {
+   "n": 76,
+   "startMs": 1418320,
+   "endMs": 1445940,
+   "checked": false
+  },
+  {
+   "n": 77,
+   "startMs": 1446260,
+   "endMs": 1454380,
+   "checked": false
+  },
+  {
+   "n": 78,
+   "startMs": 1454640,
+   "endMs": 1464980,
+   "checked": false
+  },
+  {
+   "n": 79,
+   "startMs": 1465680,
+   "endMs": 1489960,
+   "checked": false
+  },
+  {
+   "n": 80,
+   "startMs": 1490220,
+   "endMs": 1513520,
+   "checked": false
+  },
+  {
+   "n": 81,
+   "startMs": 1514220,
+   "endMs": 1535020,
+   "checked": false
+  },
+  {
+   "n": 82,
+   "startMs": 1535320,
+   "endMs": 1548500,
+   "checked": true
+  },
+  {
+   "n": 83,
+   "startMs": 1550000,
+   "endMs": 1592420,
+   "checked": true
+  },
+  {
+   "n": 84,
+   "startMs": 1592940,
+   "endMs": 1614340,
+   "checked": false
+  },
+  {
+   "n": 85,
+   "startMs": 1615140,
+   "endMs": 1688580,
+   "checked": false
+  },
+  {
+   "n": 86,
+   "startMs": 1689080,
+   "endMs": 1703460,
+   "checked": false
+  },
+  {
+   "n": 87,
+   "startMs": 1704260,
+   "endMs": 1737660,
+   "checked": true
+  },
+  {
+   "n": 88,
+   "startMs": 1738340,
+   "endMs": 1748820,
+   "checked": true
+  },
+  {
+   "n": 89,
+   "startMs": 1749240,
+   "endMs": 1780580,
+   "checked": false
+  },
+  {
+   "n": 90,
+   "startMs": 1781460,
+   "endMs": 1808000,
+   "checked": false
+  },
+  {
+   "n": 91,
+   "startMs": 1808840,
+   "endMs": 1841820,
+   "checked": true
+  },
+  {
+   "n": 92,
+   "startMs": 1842660,
+   "endMs": 1856400,
+   "checked": true
+  },
+  {
+   "n": 93,
+   "startMs": 1856840,
+   "endMs": 1886700,
+   "checked": false
+  },
+  {
+   "n": 94,
+   "startMs": 1887500,
+   "endMs": 1906820,
+   "checked": false
+  },
+  {
+   "n": 95,
+   "startMs": 1907440,
+   "endMs": 1918460,
+   "checked": false
+  },
+  {
+   "n": 96,
+   "startMs": 1919200,
+   "endMs": 1945040,
+   "checked": false
+  },
+  {
+   "n": 97,
+   "startMs": 1946440,
+   "endMs": 1966080,
+   "checked": false
+  },
+  {
+   "n": 98,
+   "startMs": 1966380,
+   "endMs": 1980320,
+   "checked": false
+  },
+  {
+   "n": 99,
+   "startMs": 1980900,
+   "endMs": 1992500,
+   "checked": true
+  },
+  {
+   "n": 100,
+   "startMs": 1993300,
+   "endMs": 2003980,
+   "checked": true
+  },
+  {
+   "n": 101,
+   "startMs": 2004420,
+   "endMs": 2032020,
+   "checked": false
+  },
+  {
+   "n": 102,
+   "startMs": 2032500,
+   "endMs": 2111180,
+   "checked": false
+  },
+  {
+   "n": 103,
+   "startMs": 2111440,
+   "endMs": 2123900,
+   "checked": false
+  },
+  {
+   "n": 104,
+   "startMs": 2124700,
+   "endMs": 2137960,
+   "checked": false
+  },
+  {
+   "n": 105,
+   "startMs": 2138340,
+   "endMs": 2164020,
+   "checked": false
+  },
+  {
+   "n": 106,
+   "startMs": 2164880,
+   "endMs": 2182940,
+   "checked": false
+  },
+  {
+   "n": 107,
+   "startMs": 2183380,
+   "endMs": 2198640,
+   "checked": false
+  },
+  {
+   "n": 108,
+   "startMs": 2199640,
+   "endMs": 2218740,
+   "checked": false
+  },
+  {
+   "n": 109,
+   "startMs": 2219300,
+   "endMs": 2251460,
+   "checked": false
+  },
+  {
+   "n": 110,
+   "startMs": 2252280,
+   "endMs": 2271040,
+   "checked": false
+  },
+  {
+   "n": 111,
+   "startMs": 2271340,
+   "endMs": 2288980,
+   "checked": true
+  },
+  {
+   "n": 112,
+   "startMs": 2289440,
+   "endMs": 2308780,
+   "checked": true
+  },
+  {
+   "n": 113,
+   "startMs": 2309280,
+   "endMs": 2340180,
+   "checked": false
+  },
+  {
+   "n": 114,
+   "startMs": 2340520,
+   "endMs": 2371580,
+   "checked": false
+  },
+  {
+   "n": 115,
+   "startMs": 2371920,
+   "endMs": 2385360,
+   "checked": false
+  },
+  {
+   "n": 116,
+   "startMs": 2385740,
+   "endMs": 2398240,
+   "checked": false
+  },
+  {
+   "n": 117,
+   "startMs": 2398620,
+   "endMs": 2411700,
+   "checked": false
+  },
+  {
+   "n": 118,
+   "startMs": 2412420,
+   "endMs": 2438680,
+   "checked": false
+  },
+  {
+   "n": 119,
+   "startMs": 2439260,
+   "endMs": 2450840,
+   "checked": false
+  },
+  {
+   "n": 120,
+   "startMs": 2451620,
+   "endMs": 2481640,
+   "checked": false
+  },
+  {
+   "n": 121,
+   "startMs": 2482420,
+   "endMs": 2501880,
+   "checked": false
+  },
+  {
+   "n": 122,
+   "startMs": 2502400,
+   "endMs": 2515460,
+   "checked": true
+  },
+  {
+   "n": 123,
+   "startMs": 2516200,
+   "endMs": 2541260,
+   "checked": true
+  },
+  {
+   "n": 124,
+   "startMs": 2541560,
+   "endMs": 2563760,
+   "checked": false
+  },
+  {
+   "n": 125,
+   "startMs": 2564480,
+   "endMs": 2591800,
+   "checked": false
+  },
+  {
+   "n": 126,
+   "startMs": 2593020,
+   "endMs": 2622520,
+   "checked": false
+  },
+  {
+   "n": 127,
+   "startMs": 2623480,
+   "endMs": 2637260,
+   "checked": false
+  },
+  {
+   "n": 128,
+   "startMs": 2638080,
+   "endMs": 2656580,
+   "checked": false
+  },
+  {
+   "n": 129,
+   "startMs": 2657060,
+   "endMs": 2673920,
+   "checked": false
+  },
+  {
+   "n": 130,
+   "startMs": 2674480,
+   "endMs": 2690900,
+   "checked": false
+  },
+  {
+   "n": 131,
+   "startMs": 2691540,
+   "endMs": 2698560,
+   "checked": false
+  },
+  {
+   "n": 132,
+   "startMs": 2699120,
+   "endMs": 2722580,
+   "checked": false
+  },
+  {
+   "n": 133,
+   "startMs": 2723180,
+   "endMs": 2755500,
+   "checked": true
+  },
+  {
+   "n": 134,
+   "startMs": 2755840,
+   "endMs": 2769540,
+   "checked": true
+  },
+  {
+   "n": 135,
+   "startMs": 2770100,
+   "endMs": 2783360,
+   "checked": true
+  },
+  {
+   "n": 136,
+   "startMs": 2783700,
+   "endMs": 2820100,
+   "checked": true
+  },
+  {
+   "n": 137,
+   "startMs": 2820620,
+   "endMs": 2841480,
+   "checked": false
+  },
+  {
+   "n": 138,
+   "startMs": 2842060,
+   "endMs": 2852360,
+   "checked": false
+  },
+  {
+   "n": 139,
+   "startMs": 2853240,
+   "endMs": 2873660,
+   "checked": false
+  },
+  {
+   "n": 140,
+   "startMs": 2874460,
+   "endMs": 2906340,
+   "checked": false
+  },
+  {
+   "n": 141,
+   "startMs": 2906980,
+   "endMs": 2923020,
+   "checked": false
+  },
+  {
+   "n": 142,
+   "startMs": 2923400,
+   "endMs": 2946940,
+   "checked": false
+  },
+  {
+   "n": 143,
+   "startMs": 2947580,
+   "endMs": 2997300,
+   "checked": false
+  },
+  {
+   "n": 144,
+   "startMs": 2997640,
+   "endMs": 3035340,
+   "checked": false
+  },
+  {
+   "n": 145,
+   "startMs": 3036640,
+   "endMs": 3071800,
+   "checked": false
+  },
+  {
+   "n": 146,
+   "startMs": 3072380,
+   "endMs": 3089980,
+   "checked": true
+  },
+  {
+   "n": 147,
+   "startMs": 3090580,
+   "endMs": 3096700,
+   "checked": true
+  },
+  {
+   "n": 148,
+   "startMs": 3097020,
+   "endMs": 3115480,
+   "checked": true
+  },
+  {
+   "n": 149,
+   "startMs": 3116280,
+   "endMs": 3133140,
+   "checked": true
+  },
+  {
+   "n": 150,
+   "startMs": 3133480,
+   "endMs": 3167900,
+   "checked": false
+  },
+  {
+   "n": 151,
+   "startMs": 3168500,
+   "endMs": 3192240,
+   "checked": false
+  },
+  {
+   "n": 152,
+   "startMs": 3192620,
+   "endMs": 3198520,
+   "checked": true
+  },
+  {
+   "n": 153,
+   "startMs": 3199120,
+   "endMs": 3209460,
+   "checked": true
+  },
+  {
+   "n": 154,
+   "startMs": 3209940,
+   "endMs": 3223660,
+   "checked": false
+  },
+  {
+   "n": 155,
+   "startMs": 3224320,
+   "endMs": 3242160,
+   "checked": false
+  },
+  {
+   "n": 156,
+   "startMs": 3242660,
+   "endMs": 3254760,
+   "checked": false
+  },
+  {
+   "n": 157,
+   "startMs": 3255120,
+   "endMs": 3268360,
+   "checked": false
+  },
+  {
+   "n": 158,
+   "startMs": 3268820,
+   "endMs": 3295420,
+   "checked": false
+  },
+  {
+   "n": 159,
+   "startMs": 3296120,
+   "endMs": 3320120,
+   "checked": false
+  },
+  {
+   "n": 160,
+   "startMs": 3320960,
+   "endMs": 3333580,
+   "checked": false
+  },
+  {
+   "n": 161,
+   "startMs": 3333840,
+   "endMs": 3349220,
+   "checked": false
+  },
+  {
+   "n": 162,
+   "startMs": 3349900,
+   "endMs": 3358060,
+   "checked": false
+  },
+  {
+   "n": 163,
+   "startMs": 3358760,
+   "endMs": 3368260,
+   "checked": false
+  },
+  {
+   "n": 164,
+   "startMs": 3368880,
+   "endMs": 3424640,
+   "checked": false
+  },
+  {
+   "n": 165,
+   "startMs": 3425140,
+   "endMs": 3455720,
+   "checked": false
+  },
+  {
+   "n": 166,
+   "startMs": 3456220,
+   "endMs": 3466940,
+   "checked": false
+  },
+  {
+   "n": 167,
+   "startMs": 3467400,
+   "endMs": 3491100,
+   "checked": true
+  },
+  {
+   "n": 168,
+   "startMs": 3491660,
+   "endMs": 3508980,
+   "checked": true
+  },
+  {
+   "n": 169,
+   "startMs": 3509320,
+   "endMs": 3525600,
+   "checked": true
+  },
+  {
+   "n": 170,
+   "startMs": 3526160,
+   "endMs": 3549120,
+   "checked": false
+  },
+  {
+   "n": 171,
+   "startMs": 3549500,
+   "endMs": 3568980,
+   "checked": false
+  },
+  {
+   "n": 172,
+   "startMs": 3570200,
+   "endMs": 3584140,
+   "checked": false
+  },
+  {
+   "n": 173,
+   "startMs": 3584620,
+   "endMs": 3608860,
+   "checked": false
+  },
+  {
+   "n": 174,
+   "startMs": 3609300,
+   "endMs": 3645760,
+   "checked": false
+  },
+  {
+   "n": 175,
+   "startMs": 3646540,
+   "endMs": 3659160,
+   "checked": false
+  },
+  {
+   "n": 176,
+   "startMs": 3660000,
+   "endMs": 3675560,
+   "checked": false
+  },
+  {
+   "n": 177,
+   "startMs": 3676520,
+   "endMs": 3742220,
+   "checked": false
+  },
+  {
+   "n": 178,
+   "startMs": 3743760,
+   "endMs": 3783360,
+   "checked": false
+  },
+  {
+   "n": 179,
+   "startMs": 3783920,
+   "endMs": 3792160,
+   "checked": false
+  },
+  {
+   "n": 180,
+   "startMs": 3793020,
+   "endMs": 3808220,
+   "checked": false
+  },
+  {
+   "n": 181,
+   "startMs": 3809020,
+   "endMs": 3822520,
+   "checked": false
+  },
+  {
+   "n": 182,
+   "startMs": 3823980,
+   "endMs": 3837920,
+   "checked": true
+  },
+  {
+   "n": 183,
+   "startMs": 3838620,
+   "endMs": 3850920,
+   "checked": true
+  },
+  {
+   "n": 184,
+   "startMs": 3851440,
+   "endMs": 3887720,
+   "checked": false
+  },
+  {
+   "n": 185,
+   "startMs": 3889040,
+   "endMs": 3929280,
+   "checked": false
+  },
+  {
+   "n": 186,
+   "startMs": 3930140,
+   "endMs": 3949200,
+   "checked": false
+  },
+  {
+   "n": 187,
+   "startMs": 3949700,
+   "endMs": 4017880,
+   "checked": false
+  },
+  {
+   "n": 188,
+   "startMs": 4018620,
+   "endMs": 4036040,
+   "checked": false
+  },
+  {
+   "n": 189,
+   "startMs": 4036480,
+   "endMs": 4061180,
+   "checked": false
+  },
+  {
+   "n": 190,
+   "startMs": 4061760,
+   "endMs": 4073060,
+   "checked": false
+  },
+  {
+   "n": 191,
+   "startMs": 4074200,
+   "endMs": 4105440,
+   "checked": false
+  },
+  {
+   "n": 192,
+   "startMs": 4105760,
+   "endMs": 4111800,
+   "checked": false
+  },
+  {
+   "n": 193,
+   "startMs": 4112180,
+   "endMs": 4126319,
+   "checked": false
+  },
+  {
+   "n": 194,
+   "startMs": 4126580,
+   "endMs": 4146200,
+   "checked": false
+  },
+  {
+   "n": 195,
+   "startMs": 4146480,
+   "endMs": 4159920,
+   "checked": false
+  },
+  {
+   "n": 196,
+   "startMs": 4160399,
+   "endMs": 4225500,
+   "checked": false
+  },
+  {
+   "n": 197,
+   "startMs": 4226180,
+   "endMs": 4256560,
+   "checked": false
+  },
+  {
+   "n": 198,
+   "startMs": 4257280,
+   "endMs": 4288820,
+   "checked": false
+  },
+  {
+   "n": 199,
+   "startMs": 4289300,
+   "endMs": 4301020,
+   "checked": false
+  },
+  {
+   "n": 200,
+   "startMs": 4301660,
+   "endMs": 4323860,
+   "checked": false
+  },
+  {
+   "n": 201,
+   "startMs": 4324540,
+   "endMs": 4339320,
+   "checked": false
+  },
+  {
+   "n": 202,
+   "startMs": 4339800,
+   "endMs": 4349280,
+   "checked": false
+  },
+  {
+   "n": 203,
+   "startMs": 4349820,
+   "endMs": 4372260,
+   "checked": false
+  },
+  {
+   "n": 204,
+   "startMs": 4373720,
+   "endMs": 4386540,
+   "checked": false
+  },
+  {
+   "n": 205,
+   "startMs": 4387120,
+   "endMs": 4398600,
+   "checked": false
+  },
+  {
+   "n": 206,
+   "startMs": 4399120,
+   "endMs": 4409860,
+   "checked": false
+  },
+  {
+   "n": 207,
+   "startMs": 4410240,
+   "endMs": 4422920,
+   "checked": false
+  },
+  {
+   "n": 208,
+   "startMs": 4423540,
+   "endMs": 4440900,
+   "checked": false
+  },
+  {
+   "n": 209,
+   "startMs": 4441340,
+   "endMs": 4452780,
+   "checked": false
+  },
+  {
+   "n": 210,
+   "startMs": 4453140,
+   "endMs": 4469460,
+   "checked": false
+  },
+  {
+   "n": 211,
+   "startMs": 4470100,
+   "endMs": 4490080,
+   "checked": false
+  },
+  {
+   "n": 212,
+   "startMs": 4490860,
+   "endMs": 4509240,
+   "checked": false
+  },
+  {
+   "n": 213,
+   "startMs": 4509960,
+   "endMs": 4559940,
+   "checked": true
+  },
+  {
+   "n": 214,
+   "startMs": 4560680,
+   "endMs": 4602860,
+   "checked": true
+  },
+  {
+   "n": 215,
+   "startMs": 4603540,
+   "endMs": 4625540,
+   "checked": true
+  },
+  {
+   "n": 216,
+   "startMs": 4626260,
+   "endMs": 4646260,
+   "checked": true
+  },
+  {
+   "n": 217,
+   "startMs": 4647600,
+   "endMs": 4705000,
+   "checked": false
+  },
+  {
+   "n": 218,
+   "startMs": 4705480,
+   "endMs": 4721680,
+   "checked": true
+  },
+  {
+   "n": 219,
+   "startMs": 4722360,
+   "endMs": 4746900,
+   "checked": true
+  },
+  {
+   "n": 220,
+   "startMs": 4747320,
+   "endMs": 4775120,
+   "checked": true
+  },
+  {
+   "n": 221,
+   "startMs": 4775520,
+   "endMs": 4819640,
+   "checked": false
+  },
+  {
+   "n": 222,
+   "startMs": 4821000,
+   "endMs": 4851040,
+   "checked": true
+  },
+  {
+   "n": 223,
+   "startMs": 4851760,
+   "endMs": 4872080,
+   "checked": true
+  },
+  {
+   "n": 224,
+   "startMs": 4872640,
+   "endMs": 4886400,
+   "checked": false
+  },
+  {
+   "n": 225,
+   "startMs": 4886880,
+   "endMs": 4900300,
+   "checked": false
+  },
+  {
+   "n": 226,
+   "startMs": 4900800,
+   "endMs": 4915360,
+   "checked": true
+  },
+  {
+   "n": 227,
+   "startMs": 4915960,
+   "endMs": 4921380,
+   "checked": true
+  },
+  {
+   "n": 228,
+   "startMs": 4921960,
+   "endMs": 4965000,
+   "checked": false
+  },
+  {
+   "n": 229,
+   "startMs": 4965580,
+   "endMs": 5010520,
+   "checked": false
+  },
+  {
+   "n": 230,
+   "startMs": 5011840,
+   "endMs": 5041700,
+   "checked": false
+  },
+  {
+   "n": 231,
+   "startMs": 5042140,
+   "endMs": 5087220,
+   "checked": false
+  },
+  {
+   "n": 232,
+   "startMs": 5087720,
+   "endMs": 5131620,
+   "checked": false
+  },
+  {
+   "n": 233,
+   "startMs": 5132260,
+   "endMs": 5203100,
+   "checked": false
+  },
+  {
+   "n": 234,
+   "startMs": 5203860,
+   "endMs": 5232900,
+   "checked": false
+  },
+  {
+   "n": 235,
+   "startMs": 5233700,
+   "endMs": 5282120,
+   "checked": false
+  },
+  {
+   "n": 236,
+   "startMs": 5282660,
+   "endMs": 5309240,
+   "checked": false
+  },
+  {
+   "n": 237,
+   "startMs": 5310000,
+   "endMs": 5346340,
+   "checked": false
+  },
+  {
+   "n": 238,
+   "startMs": 5346800,
+   "endMs": 5354900,
+   "checked": false
+  },
+  {
+   "n": 239,
+   "startMs": 5355460,
+   "endMs": 5369160,
+   "checked": false
+  },
+  {
+   "n": 240,
+   "startMs": 5369640,
+   "endMs": 5396040,
+   "checked": true
+  },
+  {
+   "n": 241,
+   "startMs": 5396520,
+   "endMs": 5403980,
+   "checked": true
+  },
+  {
+   "n": 242,
+   "startMs": 5404260,
+   "endMs": 5410780,
+   "checked": false
+  },
+  {
+   "n": 243,
+   "startMs": 5411580,
+   "endMs": 5433920,
+   "checked": false
+  },
+  {
+   "n": 244,
+   "startMs": 5434440,
+   "endMs": 5450860,
+   "checked": true
+  },
+  {
+   "n": 245,
+   "startMs": 5451140,
+   "endMs": 5467760,
+   "checked": true
+  },
+  {
+   "n": 246,
+   "startMs": 5468380,
+   "endMs": 5515460,
+   "checked": false
+  },
+  {
+   "n": 247,
+   "startMs": 5516120,
+   "endMs": 5554080,
+   "checked": true
+  },
+  {
+   "n": 248,
+   "startMs": 5554780,
+   "endMs": 5585280,
+   "checked": true
+  },
+  {
+   "n": 249,
+   "startMs": 5586240,
+   "endMs": 5649220,
+   "checked": true
+  },
+  {
+   "n": 250,
+   "startMs": 5649920,
+   "endMs": 5666120,
+   "checked": false
+  },
+  {
+   "n": 251,
+   "startMs": 5666860,
+   "endMs": 5695540,
+   "checked": false
+  },
+  {
+   "n": 252,
+   "startMs": 5696180,
+   "endMs": 5707980,
+   "checked": true
+  },
+  {
+   "n": 253,
+   "startMs": 5708460,
+   "endMs": 5768900,
+   "checked": true
+  },
+  {
+   "n": 254,
+   "startMs": 5771060,
+   "endMs": 5793640,
+   "checked": false
+  },
+  {
+   "n": 255,
+   "startMs": 5794320,
+   "endMs": 5841800,
+   "checked": false
+  },
+  {
+   "n": 256,
+   "startMs": 5843080,
+   "endMs": 5866940,
+   "checked": false
+  },
+  {
+   "n": 257,
+   "startMs": 5867420,
+   "endMs": 5897460,
+   "checked": false
+  },
+  {
+   "n": 258,
+   "startMs": 5898360,
+   "endMs": 5938540,
+   "checked": false
+  },
+  {
+   "n": 259,
+   "startMs": 5940080,
+   "endMs": 6006980,
+   "checked": false
+  },
+  {
+   "n": 260,
+   "startMs": 6007700,
+   "endMs": 6053260,
+   "checked": false
+  },
+  {
+   "n": 261,
+   "startMs": 6054640,
+   "endMs": 6086400,
+   "checked": false
+  },
+  {
+   "n": 262,
+   "startMs": 6087220,
+   "endMs": 6110600,
+   "checked": false
+  },
+  {
+   "n": 263,
+   "startMs": 6111320,
+   "endMs": 6124440,
+   "checked": false
+  },
+  {
+   "n": 264,
+   "startMs": 6125040,
+   "endMs": 6170280,
+   "checked": false
+  },
+  {
+   "n": 265,
+   "startMs": 6171860,
+   "endMs": 6206900,
+   "checked": false
+  },
+  {
+   "n": 266,
+   "startMs": 6207840,
+   "endMs": 6247600,
+   "checked": false
+  },
+  {
+   "n": 267,
+   "startMs": 6249060,
+   "endMs": 6278440,
+   "checked": false
+  },
+  {
+   "n": 268,
+   "startMs": 6279280,
+   "endMs": 6297260,
+   "checked": true
+  },
+  {
+   "n": 269,
+   "startMs": 6297720,
+   "endMs": 6314480,
+   "checked": true
+  },
+  {
+   "n": 270,
+   "startMs": 6315100,
+   "endMs": 6331020,
+   "checked": true
+  },
+  {
+   "n": 271,
+   "startMs": 6331760,
+   "endMs": 6355720,
+   "checked": true
+  },
+  {
+   "n": 272,
+   "startMs": 6357440,
+   "endMs": 6391680,
+   "checked": false
+  },
+  {
+   "n": 273,
+   "startMs": 6392220,
+   "endMs": 6428880,
+   "checked": false
+  },
+  {
+   "n": 274,
+   "startMs": 6429420,
+   "endMs": 6450320,
+   "checked": false
+  },
+  {
+   "n": 275,
+   "startMs": 6451060,
+   "endMs": 6497560,
+   "checked": false
+  },
+  {
+   "n": 276,
+   "startMs": 6498960,
+   "endMs": 6509080,
+   "checked": false
+  },
+  {
+   "n": 277,
+   "startMs": 6509840,
+   "endMs": 6528220,
+   "checked": false
+  },
+  {
+   "n": 278,
+   "startMs": 6529040,
+   "endMs": 6541180,
+   "checked": false
+  },
+  {
+   "n": 279,
+   "startMs": 6541880,
+   "endMs": 6557640,
+   "checked": false
+  },
+  {
+   "n": 280,
+   "startMs": 6558380,
+   "endMs": 6575060,
+   "checked": false
+  },
+  {
+   "n": 281,
+   "startMs": 6575640,
+   "endMs": 6589940,
+   "checked": false
+  },
+  {
+   "n": 282,
+   "startMs": 6591580,
+   "endMs": 6732420,
+   "checked": false
+  },
+  {
+   "n": 283,
+   "startMs": 6734000,
+   "endMs": 6769000,
+   "checked": false
+  },
+  {
+   "n": 284,
+   "startMs": 6769600,
+   "endMs": 6797240,
+   "checked": false
+  },
+  {
+   "n": 285,
+   "startMs": 6797900,
+   "endMs": 6826580,
+   "checked": false
+  },
+  {
+   "n": 286,
+   "startMs": 6826880,
+   "endMs": 6870920,
+   "checked": false
+  }
+ ]
+}
