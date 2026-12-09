@@ -570,6 +570,7 @@ function closeDialog() { $('dlg').hidden = true; $('dlgBack').hidden = true; dlg
 // =====================================================================================================================
 function showTab(read) {
   onRead = read;
+  if (!read) setBars(true);   // v8: the bars hide only on the Read tab
   $('readTab').hidden = !read; $('meTab').hidden = read;
   $('tabRead').classList.toggle('on', read); $('tabMe').classList.toggle('on', !read);
   for (const id of ['smaller', 'bigger', 'indexBtn']) $(id).hidden = !read;   // Android: View.GONE

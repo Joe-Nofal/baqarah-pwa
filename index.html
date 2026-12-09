@@ -28,13 +28,10 @@ try { var th = JSON.parse(localStorage.getItem('khatm.theme')); if (th === 1 || 
     <div id="where" class="t"></div>
     <button id="bigger" class="font t" data-cd="cd_bigger"></button>
     <button id="smaller" class="font t" data-cd="cd_smaller"></button>
-  </header>
-
-  <!-- today's portion (Android activity_main todayLabel + todayBar), on both tabs -->
-  <div id="todayWrap">
-    <div id="todayLabel" class="t"></div>
+    <!-- v8: today's portion is a thin line inside the top bar (its words stay in #todayLabel and the line's label) -->
     <div id="todayBar" role="progressbar"><i></i></div>
-  </div>
+  </header>
+  <div id="todayWrap"><div id="todayLabel" class="t"></div></div>
 
   <main id="readTab">
     <div id="pager" aria-live="polite">
@@ -106,23 +103,22 @@ try { var th = JSON.parse(localStorage.getItem('khatm.theme')); if (th === 1 || 
     </section>
   </main>
 
-  <!-- Player bar (Android activity_main playerBar): «الآية ٥» on the start side, then prev · play · next -->
-  <div id="playerBar">
-    <div id="now" class="t"></div>
-    <button id="prev" class="icon" data-cd="cd_prev" hidden>
-      <svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6,6h2v12H6zM9.5,12l8.5,6V6z" transform="matrix(-1 0 0 1 24 0)" /></svg>
-    </button>
-    <button id="play" class="icon play" data-cd="cd_play">
-      <svg class="fill i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8,5v14l11,-7z" /></svg>
-      <svg class="fill i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6,19h4V5H6v14zm8,-14v14h4V5h-4z" /></svg>
-    </button>
-    <button id="next" class="icon" data-cd="cd_next" hidden>
-      <svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6,18l8.5,-6L6,6v12zM16,6v12h2V6h-2z" transform="matrix(-1 0 0 1 24 0)" /></svg>
-    </button>
-  </div>
-
   <nav id="tabs">
     <button id="tabRead" class="tab on t" data-s="tab_read"></button>
+    <!-- v8: the player sits in the tab row: prev · play · next, «الآية ٥» under them -->
+    <div id="playerBar">
+      <div id="now" class="t"></div>
+      <button id="prev" class="icon" data-cd="cd_prev" hidden>
+        <svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6,6h2v12H6zM9.5,12l8.5,6V6z" transform="matrix(-1 0 0 1 24 0)" /></svg>
+      </button>
+      <button id="play" class="icon play" data-cd="cd_play">
+        <svg class="fill i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8,5v14l11,-7z" /></svg>
+        <svg class="fill i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6,19h4V5H6v14zm8,-14v14h4V5h-4z" /></svg>
+      </button>
+      <button id="next" class="icon" data-cd="cd_next" hidden>
+        <svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6,18l8.5,-6L6,6v12zM16,6v12h2V6h-2z" transform="matrix(-1 0 0 1 24 0)" /></svg>
+      </button>
+    </div>
     <button id="tabMe" class="tab t" data-s="tab_me"></button>
   </nav>
 

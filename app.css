@@ -1,4 +1,4 @@
-/* Khatm al-Baqarah PWA v5 (P1 + P2 + P4 progress + P5 settings). Colours = Android 0.15 res/values(-night)/colors.xml. */
+/* Khatm al-Baqarah PWA v8 (9 Dec: slim bars, tap-to-hide, whole-ayah screens, mushaf page view). v5 (P1 + P2 + P4 progress + P5 settings). Colours = Android 0.15 res/values(-night)/colors.xml. */
 @font-face { font-family: "Amiri Quran"; src: url("assets/amiri_quran.ttf") format("truetype"); font-display: block; }
 
 :root {
@@ -25,7 +25,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #app { display: flex; flex-direction: column; height: 100dvh; }
 
 #topBar { display: flex; align-items: center; height: calc(56px + env(safe-area-inset-top));
-  padding: env(safe-area-inset-top) 4px 0; flex: none; }
+  padding: env(safe-area-inset-top) 4px 0; flex: none; position: relative; }
 #topBar .icon, #topBar .font { min-width: 48px; height: 48px; display: grid; place-items: center; border-radius: 24px; }
 #topBar .icon svg { width: 24px; height: 24px; fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
 #topBar .icon:disabled svg { stroke: var(--line); }
@@ -38,7 +38,7 @@ main { flex: 1; min-height: 0; position: relative; }
 #track { position: absolute; inset: 0; }
 .slide { position: absolute; inset: 0; display: flex; flex-direction: column; padding-bottom: 8px; }
 
-.header { padding: 24px 16px 0; }
+.header { padding: 24px 16px 0; display: flow-root; } /* v8: the basmala margin stays inside, so it measures as drawn */
 .header .card { background: var(--surface); border-radius: 16px; padding: 16px; text-align: center;
   font: 40px/1.5 "Amiri Quran", serif; border: 1px solid var(--line); }
 .header .basmala { font-family: "Amiri Quran", serif; text-align: center; margin: 24px 0 16px; }
@@ -48,11 +48,19 @@ main { flex: 1; min-height: 0; position: relative; }
 .divider .rule { flex: 1; height: 1px; background: var(--line); }
 .divider .label { color: var(--muted); margin-inline-start: 12px; }
 
-.clip { overflow: hidden; flex: none; }
-/* The whole mushaf page is laid out, moved up and clipped to this screen's lines (Android 0.9 ClipBox). */
+.clip { flex: none; }
+/* v8: a screen holds whole ayat only (no clipping); an ayah taller than the screen scrolls inside it, with a hint */
+.clip.long { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.more-fade { position: absolute; inset-inline: 0; bottom: 0; height: 90px; pointer-events: none; transition: opacity .3s;
+  background: linear-gradient(to bottom, transparent, var(--bg) 70%); }
+.more-pill { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 32px);
+  background: var(--primary); color: var(--on-primary); border-radius: 18px; padding: 7px 14px; font-size: 14px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; transition: opacity .3s; }
+.more-bar { position: absolute; left: 0; width: 4px; background: var(--primary); opacity: .6; border-radius: 2px; pointer-events: none; }
+.gone { opacity: 0; }
 .pg { font-family: "Amiri Quran", serif; text-align: justify; text-align-last: start; padding: 0 16px;
   -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; word-spacing: normal; }
-.pg .w { white-space: nowrap; }
+.pg .w, .pg .nb { white-space: nowrap; }
 .pg .mk { color: var(--mark); font: 0.55em/1 system-ui, -apple-system, sans-serif; white-space: nowrap; }
 
 #measure { position: absolute; top: 0; left: -100000px; visibility: hidden; }
@@ -60,7 +68,7 @@ main { flex: 1; min-height: 0; position: relative; }
 
 #tabs { display: flex; flex: none; border-top: 1px solid var(--line); background: var(--surface);
   padding-bottom: env(safe-area-inset-bottom); }
-#tabs .tab { flex: 1; height: 56px; font-size: 14px; color: var(--muted); }
+#tabs .tab { flex: 1; min-width: 0; height: 56px; font-size: 14px; color: var(--muted); }
 #tabs .tab.on { color: var(--primary); font-weight: 700; }
 
 #install { position: fixed; inset-inline: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 5;
@@ -82,11 +90,12 @@ main { flex: 1; min-height: 0; position: relative; }
 
 /* ---------- P2: player ---------- */
 .pg .ay.hl { background: var(--highlight); border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-#playerBar { display: flex; align-items: center; height: 56px; flex: none; padding: 0 8px 0 4px;
-  border-top: 1px solid var(--line); }
+/* v8: the player sits in the tab row (prev · play · next), the ayah being recited in small type under them */
+#playerBar { display: flex; align-items: flex-start; justify-content: center; height: 56px; flex: none; padding-top: 1px; position: relative; }
 #playerBar[hidden] { display: none !important; }
-#now { flex: 1; padding-inline-start: 12px; color: var(--muted); font-size: 14px; }
-#playerBar .icon { min-width: 48px; height: 48px; display: grid; place-items: center; border-radius: 24px; }
+#now { position: absolute; inset-inline: 0; bottom: 0; text-align: center; color: var(--muted); font-size: 11px; line-height: 12px;
+  white-space: nowrap; overflow: hidden; pointer-events: none; }
+#playerBar .icon { min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; }
 #playerBar .icon svg { width: 24px; height: 24px; fill: var(--text); stroke: none; }
 #playerBar .play { background: var(--primary); }
 #playerBar .play svg { fill: var(--on-primary); }
@@ -117,9 +126,10 @@ main { flex: 1; min-height: 0; position: relative; }
   background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 20px; font-size: 14px; }
 
 /* ---------- P4: today bar, «تقدمي», dialogs, index (Android view_me.xml, themes.xml Khatm.Card*) ---------- */
-#todayWrap { flex: none; padding: 0 16px 8px; }
+/* v8: the today strip is a thin line inside the top bar; the words stay in the DOM (and the line's label) */
+#todayWrap { display: none; }
 #todayLabel { color: var(--muted); font-size: 14px; line-height: 20px; height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* fixed height: the pager size must not change when the text arrives (it would split again) */
-#todayBar { height: 4px; border-radius: 2px; background: var(--line); margin-top: 4px; overflow: hidden; }
+#todayBar { position: absolute; inset-inline: 16px; bottom: 0; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
 #todayBar i { display: block; height: 100%; width: 0; background: var(--primary); border-radius: 2px; margin-inline-start: 0; }
 #meTab { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px; border-top: 1px solid var(--line); }
 #readTab { border-top: 1px solid var(--line); }
@@ -219,3 +229,9 @@ main { flex: 1; min-height: 0; position: relative; }
 .kRow .kEye { min-width: 64px; min-height: 48px; padding: 0 8px; }
 .keyBody .kTest:disabled { opacity: .6; }
 .keyBody .kStatus { min-height: 24px; margin: 8px 0 0; font-size: 15px; }
+
+/* ---------- v8: bars hidden (tap on the text): the reading screen takes the whole height ---------- */
+#app.full #topBar, #app.full #tabs { display: none; }
+#app.full #readTab { border-top: 0; }
+#app.full #pager { top: env(safe-area-inset-top); bottom: env(safe-area-inset-bottom); }
+#topBar .font:disabled { color: var(--line); }

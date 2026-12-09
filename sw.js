@@ -1,7 +1,7 @@
-// Khatm al-Baqarah PWA v7 (published copy): offline app shell + the downloaded recitation.
+// Khatm al-Baqarah PWA v8 (9 Dec reading changes; v7 = the published copy): offline app shell + the downloaded recitation.
 // Shell: cache-first; bump VERSION on every release. Audio: its own cache ('khatm-audio-v1', kept across releases), answered
 // with 206 Range replies, because Safari plays media only through Range requests (P0 spike d3, proven in Chromium).
-const VERSION = 'khatm-pwa-v7-1';
+const VERSION = 'khatm-pwa-v8-1';
 const AUDIO_CACHE = 'khatm-audio-v1';
 const AUDIO_PATH = 'audio/shahat-002.m4a';
 const SHELL = [
