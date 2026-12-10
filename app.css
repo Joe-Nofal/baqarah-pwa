@@ -4,14 +4,15 @@
 :root {
   --bg: #FBF7EE; --surface: #FFFFFF; --text: #1F1B16; --muted: #5C5346; --primary: #1E6B52;
   --on-primary: #FFFFFF; --line: #E4DCCB; --mark: #8A5A12; --highlight: #D6EBE1;
+  --bar: rgba(255, 255, 255, .85);   /* v10: floating bars = surface at 85 % (Android 0.18 @color/bar #D9FFFFFF) */
   color-scheme: light dark;
 }
 /* P5: Settings → appearance. No data-theme = like the phone; data-theme="light" / "dark" = the reader's choice. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #121212; --surface: #1E1E1E; --text: #ECE6DA; --muted: #B5AC9C; --primary: #7CC7A8;
+  :root:not([data-theme="light"]) { --bar: rgba(30, 30, 30, .85); --bg: #121212; --surface: #1E1E1E; --text: #ECE6DA; --muted: #B5AC9C; --primary: #7CC7A8;
     --on-primary: #0E2A20; --line: #33302B; --mark: #E0B46A; --highlight: #24453A; }
 }
-:root[data-theme="dark"] { --bg: #121212; --surface: #1E1E1E; --text: #ECE6DA; --muted: #B5AC9C; --primary: #7CC7A8;
+:root[data-theme="dark"] { --bar: rgba(30, 30, 30, .85); --bg: #121212; --surface: #1E1E1E; --text: #ECE6DA; --muted: #B5AC9C; --primary: #7CC7A8;
     --on-primary: #0E2A20; --line: #33302B; --mark: #E0B46A; --highlight: #24453A; color-scheme: dark; }
 :root[data-theme="light"] { color-scheme: light; }
 
@@ -22,7 +23,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* English interface text reads in its own direction without moving anything (Android 0.8 rule). */
 .t { unicode-bidi: plaintext; }
 
-#app { display: flex; flex-direction: column; height: 100dvh; }
+#app { display: flex; flex-direction: column; height: 100dvh; position: relative; }
 
 #topBar { display: flex; align-items: center; height: calc(56px + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) 4px 0; flex: none; position: relative; }
@@ -132,7 +133,7 @@ main { flex: 1; min-height: 0; position: relative; }
 #todayBar { position: absolute; inset-inline: 16px; bottom: 0; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
 #todayBar i { display: block; height: 100%; width: 0; background: var(--primary); border-radius: 2px; margin-inline-start: 0; }
 #meTab { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px; border-top: 1px solid var(--line); }
-#readTab { border-top: 1px solid var(--line); }
+#readTab { border-top: 0; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 0 0 12px; }
 .card p { margin: 0; }
 .cardTitle { color: var(--muted); font-size: 14px; margin-bottom: 4px !important; }
@@ -232,8 +233,6 @@ main { flex: 1; min-height: 0; position: relative; }
 
 /* ---------- v8: bars hidden (tap on the text): the reading screen takes the whole height ---------- */
 #app.full #topBar, #app.full #tabs { display: none; }
-#app.full #readTab { border-top: 0; }
-#app.full #pager { top: env(safe-area-inset-top); bottom: env(safe-area-inset-bottom); }
 #topBar .font:disabled { color: var(--line); }
 
 /* ---------- v9: first-run guide (coach marks) ---------- */
@@ -248,3 +247,25 @@ main { flex: 1; min-height: 0; position: relative; }
 #guide .gSkip { min-height: 44px; padding: 0 12px; color: var(--muted); border-radius: 22px; }
 #guide .gNext { width: auto; min-height: 44px; padding: 0 20px; }
 @media (prefers-reduced-motion: reduce) { #guide .gSpot, #guide .gBub { transition: none; } }
+
+/* ---------- v10 (10 Dec, Joe): the bars FLOAT over the text. The reading area always has the full height, so showing or
+   hiding them never moves the text; shown, they are 85 % opaque and may cover a line (like the quran.com app). ---------- */
+#topBar { position: absolute; top: 0; inset-inline: 0; z-index: 6; background: var(--bar); border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); transition: transform .2s ease, opacity .2s ease; }
+#tabs { position: absolute; bottom: 0; inset-inline: 0; z-index: 6; background: var(--bar);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); transition: transform .2s ease, opacity .2s ease; }
+#app.full #topBar { display: flex; transform: translateY(-100%); opacity: 0; pointer-events: none; }
+#app.full #tabs { display: flex; transform: translateY(100%); opacity: 0; pointer-events: none; }
+#pager { top: env(safe-area-inset-top); bottom: env(safe-area-inset-bottom); }
+/* «تقدمي» scrolls under the floating bars: room for them at both ends */
+#meTab { border-top: 0; padding-top: calc(56px + env(safe-area-inset-top) + 16px); padding-bottom: calc(57px + env(safe-area-inset-bottom) + 16px); }
+@media (prefers-reduced-motion: reduce) { #topBar, #tabs { transition: none; } }
+/* the page-label row lies wholly under the floating top bar: its words would show through it, so they show only while the
+   bars are hidden (the top bar already names the page). visibility only: nothing moves */
+#app:not(.full) .slide .divider > * { visibility: hidden; }
+.slide .divider > * { transition: visibility 0s linear .2s; }
+#app:not(.full) .slide .divider > * { transition: none; }
+/* «🔖 وقفت هنا» on a text selection: above the floating tab row while it shows (flows test, 10 Dec: the play button
+   covered it), near the bottom edge when the bars are hidden */
+#selMark { bottom: calc(57px + 12px + env(safe-area-inset-bottom)); z-index: 7; }
+#app.full #selMark { bottom: calc(12px + env(safe-area-inset-bottom)); }

@@ -1,4 +1,4 @@
-// Khatm al-Baqarah PWA v8 (9 Dec: whole ayat per screen, mushaf page view, tap hides the bars; SPEC-v8-reading-v1.md). v5 (P5 Settings in settings.js; P1 shell + text, P2 player, P3 pure rules in core.js, P4 progress in progress.js). Port of Android 0.15 (android/app_v15): Core.kt, Screens.kt,
+// Khatm al-Baqarah PWA v10 (10 Dec: bars float over the text, Joe; Android 0.18 twin). v8 (9 Dec: whole ayat per screen, mushaf page view, tap hides the bars; SPEC-v8-reading-v1.md). v5 (P5 Settings in settings.js; P1 shell + text, P2 player, P3 pure rules in core.js, P4 progress in progress.js). Port of Android 0.15 (android/app_v15): Core.kt, Screens.kt,
 // PageText.kt, IndexData.kt (quarters) and the reading part of MainActivity. Quran text only ever comes from
 // assets/ (byte-identical to the Android assets; test T6), never typed here (test T3).
 'use strict';
@@ -112,8 +112,8 @@ let mushaf = store.get('mushaf', false) === true;   // v8: the mushaf page view 
 let mushafPx = 0;                                    // its one font size for every page (fitted to the screen)
 let screens = [], cur = 0, splitKey = '';
 let anchor = null;      // v8: the reader's place {page, w}; moves only when he moves, so re-splits (bars, size) never drift
-let barsHidden = false, barsExtra = 0;               // v8: tap on the text hides the bars; barsExtra = their height when shown
-const SPLIT_VERSION = 'v8-1';
+let barsHidden = false;   // v8: tap on the text hides the bars. v10: the bars float over the text, so this never re-splits
+const SPLIT_VERSION = 'v10-1';
 const DIVIDER_H = 40;
 
 // ---------- v8 split: every screen holds whole ayat; a screen ends only where an ayah ends ----------
@@ -131,8 +131,7 @@ function paginate() {
   const pager = $('pager');
   const W = pager.clientWidth, H = pager.clientHeight;
   if (!W || !H) return;
-  if (!barsHidden) barsExtra = $('app').clientHeight - H;
-  if (mushaf) mushafPx = fitMushafPx(W, barsHidden ? $('app').clientHeight - barsExtra : H);
+  if (mushaf) mushafPx = fitMushafPx(W, H);   // v10: the pager always has the full height (bars float over it)
   const key = `screens|${SPLIT_VERSION}|${W}x${H}|${mushaf ? 'm' + mushafPx : FontSteps.SP[sizeIdx]}`;
   if (key === splitKey) return;
   const place = screens.length && anchor ? anchor : store.get('place', null);
@@ -443,8 +442,7 @@ function markNear(x, y) {
 function setBars(show) {
   if (show === !barsHidden) return;
   barsHidden = !show;
-  $('app').classList.toggle('full', barsHidden);
-  paginate();
+  $('app').classList.toggle('full', barsHidden);   // v10: only the overlay bars fade/slide; the text never moves
 }
 
 // ---------- font size (Android changeSize: keeps the place). v8: below size 0 comes the mushaf page view ----------
