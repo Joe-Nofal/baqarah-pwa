@@ -6,7 +6,7 @@
 // ---------- strings (Android res/values + values-en) ----------
 const STR = {
   ar: {
-    app_name: 'ختم البقرة', top_bar: 'البقرة · ص %1', page_divider: 'صفحة %1', page_part: '%1 · شاشة %2 من %3',
+    app_name: 'ختم سورة البقرة', top_bar: 'البقرة · ص %1', page_divider: 'صفحة %1', page_part: '%1 · شاشة %2 من %3',
     part_label: 'الجزء %1 · الحزب %2', part_quarter: '%1 · %2', surah_header: 'سورة البقرة',
     font_smaller: 'أ−', font_bigger: 'أ+', cd_smaller: 'تصغير الخط', cd_bigger: 'تكبير الخط',
     cd_index: 'افتح الفهرس', cd_settings: 'الإعدادات', tab_read: 'القراءة', tab_me: 'تقدمي',
